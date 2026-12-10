@@ -8,3 +8,6 @@ data/
 
 # macOS
 .DS_Store
+
+# Paquets construits (uv build)
+dist/

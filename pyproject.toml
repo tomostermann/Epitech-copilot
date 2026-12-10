@@ -3,13 +3,26 @@ name = "epitech-copilot"
 version = "0.1.0"
 description = "Copilote local pour les projets EPITECH (RAG + MCP)"
 requires-python = ">=3.11,<3.14"
+# Dépendances du paquet `rag` seul : c'est ce que reçoit un projet qui l'installe.
 dependencies = [
     "ollama>=0.4",
     "pyyaml>=6.0",
     "pymupdf>=1.24",
     "chromadb>=1.0",
-    "mcp>=1.2",
 ]
 
+# Dépendances propres à ce repo (serveur MCP, client de test) : installées par
+# `uv sync` ici, jamais transmises aux projets qui installent `rag`.
+[dependency-groups]
+mcp = ["mcp>=2.3"]
+
 [tool.uv]
-package = false
+default-groups = ["mcp"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Seul le dossier rag/ part dans le paquet (pas scripts/, servers/, data/).
+[tool.hatch.build.targets.wheel]
+packages = ["rag"]
